@@ -10,11 +10,15 @@ namespace Ski_Game
         private SpriteBatch _spriteBatch;
 
         private Texture2D _backgroundTexture;
-
         private Vector2 _backgroundPosition;
-
-
         private const float BACKGROUND_SPEED = 150;
+
+
+
+        private Texture2D _skierTexture;
+        private Vector2 _skierPosition;
+
+        private const float SKIER_SCALE = 0.5f;
 
 
         public Game1()
@@ -28,6 +32,9 @@ namespace Ski_Game
         {
             // TODO: Add your initialization logic here
             _backgroundPosition = Vector2.Zero;
+
+            _skierPosition = new Vector2(GraphicsDevice.Viewport.Width / 2);
+
             base.Initialize();
         }
 
@@ -35,7 +42,7 @@ namespace Ski_Game
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _backgroundTexture = Content.Load<Texture2D>("background");
-
+            _skierTexture = Content.Load<Texture2D>("skiier");
             // TODO: use this.Content to load your game content here
         }
 
@@ -70,6 +77,7 @@ namespace Ski_Game
             _spriteBatch.Begin();
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y), Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
+            _spriteBatch.Draw(_skierTexture, _skierPosition, Color.White);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
