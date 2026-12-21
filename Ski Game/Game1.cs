@@ -14,6 +14,7 @@ namespace Ski_Game
         private Vector2 _backgroundPosition;
 
 
+        private const float BACKGROUND_SPEED = 150;
 
 
         public Game1()
@@ -34,6 +35,7 @@ namespace Ski_Game
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _backgroundTexture = Content.Load<Texture2D>("background");
+
             // TODO: use this.Content to load your game content here
         }
 
@@ -43,9 +45,22 @@ namespace Ski_Game
                 Exit();
 
             // TODO: Add your update logic here
-
+            UpdateBackgroundPosition(gameTime);
             base.Update(gameTime);
         }
+
+
+        private void UpdateBackgroundPosition(GameTime gameTime)
+        {
+            _backgroundPosition.Y -= BACKGROUND_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            if (_backgroundPosition.Y <= -_backgroundTexture.Height)
+            {
+                _backgroundPosition.Y = 0;
+            }
+
+        }
+
 
         protected override void Draw(GameTime gameTime)
         {
@@ -53,7 +68,8 @@ namespace Ski_Game
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
-            _spriteBatch.Draw(_backgroundTexture, _backgroundPosition, Color.White);
+            _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y), Color.White);
+            _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
