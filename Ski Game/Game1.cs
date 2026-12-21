@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-
+using Ski_Game.Extensions;
 namespace Ski_Game
 {
     public class Game1 : Game
@@ -18,7 +18,7 @@ namespace Ski_Game
         private Texture2D _skierTexture;
         private Vector2 _skierPosition;
 
-        private const float SKIER_SCALE = 0.5f;
+        private const float SKIER_SCALE = 1.70f;
 
 
         public Game1()
@@ -77,7 +77,7 @@ namespace Ski_Game
             _spriteBatch.Begin();
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y), Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
-            _spriteBatch.Draw(_skierTexture, _skierPosition, Color.White);
+            _spriteBatch.Draw(_skierTexture, _skierPosition, SKIER_SCALE);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
