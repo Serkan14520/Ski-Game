@@ -9,6 +9,13 @@ namespace Ski_Game
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
+        private Texture2D _backgroundTexture;
+
+        private Vector2 _backgroundPosition;
+
+
+
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -19,14 +26,14 @@ namespace Ski_Game
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-
+            _backgroundPosition = Vector2.Zero;
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
+            _backgroundTexture = Content.Load<Texture2D>("background");
             // TODO: use this.Content to load your game content here
         }
 
@@ -45,7 +52,9 @@ namespace Ski_Game
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
-
+            _spriteBatch.Begin();
+            _spriteBatch.Draw(_backgroundTexture, _backgroundPosition, Color.White);
+            _spriteBatch.End();
             base.Draw(gameTime);
         }
     }
