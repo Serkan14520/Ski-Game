@@ -1,7 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 using Ski_Game.Extensions;
+using Ski_Game.Input;
 namespace Ski_Game
 {
     public class Game1 : Game
@@ -12,7 +14,7 @@ namespace Ski_Game
         private Texture2D _backgroundTexture;
         private Vector2 _backgroundPosition;
         private const float BACKGROUND_SPEED = 150;
-
+        private const float SKIER_SPEED = 200;
 
 
         private Texture2D _skierTexture;
@@ -20,6 +22,8 @@ namespace Ski_Game
 
         private const float SKIER_SCALE = 1.70f;
 
+
+        private IInputSource _skierInput;
 
         public Game1()
         {
@@ -32,8 +36,10 @@ namespace Ski_Game
         {
             // TODO: Add your initialization logic here
             _backgroundPosition = Vector2.Zero;
-
             _skierPosition = new Vector2(GraphicsDevice.Viewport.Width / 2);
+
+            _skierInput = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
+
 
             base.Initialize();
         }
@@ -53,6 +59,8 @@ namespace Ski_Game
 
             // TODO: Add your update logic here
             UpdateBackgroundPosition(gameTime);
+
+            UpdateSkierPosition(gameTime);
             base.Update(gameTime);
         }
 
@@ -66,6 +74,14 @@ namespace Ski_Game
                 _backgroundPosition.Y = 0;
             }
 
+        }
+
+
+
+        private void UpdateSkierPosition(GameTime gameTime)
+        {
+            Vector2 direction = _skierInput.GetDirection();
+            _skierPosition += direction * SKIER_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
         }
 
 
