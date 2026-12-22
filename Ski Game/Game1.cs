@@ -18,7 +18,6 @@ namespace Ski_Game
 
         private Skier _skier;
 
-        private IInputSource _skierInput;
 
         public Game1()
         {
@@ -57,7 +56,6 @@ namespace Ski_Game
             UpdateBackgroundPosition(gameTime);
 
             _skier.Update(gameTime);
-            _skier.KeepWithinScreenBounds();
             base.Update(gameTime);
         }
 
