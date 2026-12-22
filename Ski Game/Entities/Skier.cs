@@ -1,4 +1,8 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Ski_Game.Extensions;
+using Ski_Game.Input;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +10,48 @@ using System.Threading.Tasks;
 
 namespace Ski_Game.Entities
 {
-    internal class Skier
+
+    public class Skier
     {
+        private const float SKIER_SCALE = 1.70f;
+        private const float SKIER_SPEED = 300f;
+
+        private readonly Texture2D _texture;
+        private readonly IInputSource _input;
+        private Vector2 _position;
+
+        public Vector2 Position => _position;
+        public float Width => _texture.Width * SKIER_SCALE;
+        public float Height => _texture.Height * SKIER_SCALE;
+
+
+        public Skier(Texture2D texture, Vector2 startPosition, IInputSource input)
+        {
+            _texture = texture;
+            _position = startPosition;
+            _input = input;
+        }
+
+        public Rectangle Bounds
+        {
+            get
+            {
+                int left = (int)Math.Floor(Position.X);
+                int top = (int)Math.Floor(Position.Y);
+                int right = (int)Math.Ceiling(Position.X + Width);
+                int bottom = (int)Math.Ceiling(Position.Y + Height);
+                return new Rectangle(left, top, right - left, bottom - top);
+            }
+        }
+        public void Update(GameTime gameTime)
+        {
+            Vector2 direction = _input.GetDirection();
+            _position += direction * SKIER_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
+        }
+
+        public void Draw(SpriteBatch spriteBatch)
+        {
+            spriteBatch.Draw(_texture, _position, SKIER_SCALE);
+        }
     }
-}
+};

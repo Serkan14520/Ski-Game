@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using System;
 using Ski_Game.Extensions;
 using Ski_Game.Input;
+using Ski_Game.Entities;
 namespace Ski_Game
 {
     public class Game1 : Game
@@ -14,14 +15,8 @@ namespace Ski_Game
         private Texture2D _backgroundTexture;
         private Vector2 _backgroundPosition;
         private const float BACKGROUND_SPEED = 150;
-        private const float SKIER_SPEED = 200;
 
-
-        private Texture2D _skierTexture;
-        private Vector2 _skierPosition;
-
-        private const float SKIER_SCALE = 1.70f;
-
+        private Skier _skier;
 
         private IInputSource _skierInput;
 
@@ -36,11 +31,6 @@ namespace Ski_Game
         {
             // TODO: Add your initialization logic here
             _backgroundPosition = Vector2.Zero;
-            _skierPosition = new Vector2(GraphicsDevice.Viewport.Width / 2);
-
-            _skierInput = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
-
-
             base.Initialize();
         }
 
@@ -48,7 +38,13 @@ namespace Ski_Game
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _backgroundTexture = Content.Load<Texture2D>("background");
-            _skierTexture = Content.Load<Texture2D>("skiier");
+
+            Texture2D skierTexture = Content.Load<Texture2D>("skiier");
+            IInputSource input = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
+            Vector2 startPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 3f);
+            _skier = new Skier(skierTexture, startPosition, input);
+
+
             // TODO: use this.Content to load your game content here
         }
 
@@ -60,7 +56,7 @@ namespace Ski_Game
             // TODO: Add your update logic here
             UpdateBackgroundPosition(gameTime);
 
-            UpdateSkierPosition(gameTime);
+            _skier.Update(gameTime);
             base.Update(gameTime);
         }
 
@@ -77,14 +73,6 @@ namespace Ski_Game
         }
 
 
-
-        private void UpdateSkierPosition(GameTime gameTime)
-        {
-            Vector2 direction = _skierInput.GetDirection();
-            _skierPosition += direction * SKIER_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
-        }
-
-
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
@@ -93,7 +81,7 @@ namespace Ski_Game
             _spriteBatch.Begin();
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y), Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
-            _spriteBatch.Draw(_skierTexture, _skierPosition, SKIER_SCALE);
+            _skier.Draw(_spriteBatch);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
