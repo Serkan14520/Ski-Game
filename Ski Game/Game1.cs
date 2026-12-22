@@ -42,7 +42,7 @@ namespace Ski_Game
             Texture2D skierTexture = Content.Load<Texture2D>("skiier");
             IInputSource input = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
             Vector2 startPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 3f);
-            _skier = new Skier(skierTexture, startPosition, input);
+            _skier = new Skier(skierTexture, startPosition, input, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
 
 
             // TODO: use this.Content to load your game content here
@@ -57,6 +57,7 @@ namespace Ski_Game
             UpdateBackgroundPosition(gameTime);
 
             _skier.Update(gameTime);
+            _skier.KeepWithinScreenBounds();
             base.Update(gameTime);
         }
 

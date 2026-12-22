@@ -3,10 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Ski_Game.Extensions;
 using Ski_Game.Input;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace Ski_Game.Entities
 {
@@ -24,12 +21,16 @@ namespace Ski_Game.Entities
         public float Width => _texture.Width * SKIER_SCALE;
         public float Height => _texture.Height * SKIER_SCALE;
 
+        private readonly int _screenWidth;
+        private readonly int _screenHeight;
 
-        public Skier(Texture2D texture, Vector2 startPosition, IInputSource input)
+        public Skier(Texture2D texture, Vector2 startPosition, IInputSource input, int screenWidth, int screenHeight)
         {
             _texture = texture;
             _position = startPosition;
             _input = input;
+            _screenWidth = screenWidth;
+            _screenHeight = screenHeight;
         }
 
         public Rectangle Bounds
@@ -43,6 +44,15 @@ namespace Ski_Game.Entities
                 return new Rectangle(left, top, right - left, bottom - top);
             }
         }
+
+
+        public void KeepWithinScreenBounds()
+        {
+            _position.X = MathHelper.Clamp(_position.X, 0, _screenWidth - Width);
+            _position.Y = MathHelper.Clamp(_position.Y, 0, _screenHeight - Height);
+        }
+
+
         public void Update(GameTime gameTime)
         {
             Vector2 direction = _input.GetDirection();
