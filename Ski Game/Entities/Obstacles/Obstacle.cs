@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Ski_Game.Extensions;
-
+using Ski_Game.Core;
 namespace Ski_Game.Entities.Obstacles
 {
     public abstract class Obstacle
@@ -38,6 +38,12 @@ namespace Ski_Game.Entities.Obstacles
         {
             _position.Y -= worldSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
         }
+
+
+        public abstract void OnHit(Skier skier, Session session);
+
+
+
 
         public void Draw(SpriteBatch spriteBatch)
         {

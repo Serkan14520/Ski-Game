@@ -1,12 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Ski_Game.Core
+﻿namespace Ski_Game.Core
 {
-    internal class Session
+    public class Session
     {
+
+        private bool _isGameOver;
+
+        public bool IsGameOver
+        {
+            get { return _isGameOver; }
+        }
+
+        public void End()
+        {
+            _isGameOver = true;
+        }
+
+
     }
 }
