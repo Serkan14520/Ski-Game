@@ -8,7 +8,7 @@ using Ski_Game.Entities;
 using Ski_Game.Entities.Obstacles;
 using Ski_Game.Core;
 using System.Collections.Generic;
-
+using Ski_Game.Behaviors;   
 namespace Ski_Game
 { 
     public class Game1 : Game
@@ -30,6 +30,8 @@ namespace Ski_Game
 
         private List<Skier> _skiers;
         private List<Obstacle> _obstacles;
+
+        private Snowman _snowman;
 
         public Game1()
         {
@@ -53,26 +55,29 @@ namespace Ski_Game
 
             Texture2D skierTexture = Content.Load<Texture2D>("skiier");
             Texture2D stumpTexture = Content.Load<Texture2D>("tree-bottom");
+            Texture2D snowmanTexture = Content.Load<Texture2D>("snowman");
             IInputSource input = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
+            IMovementBehavior snowmanMovementBehavior = new StatueBehavior();
 
             Vector2 startPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 3f);
             _skier = new Skier(skierTexture, startPosition, input, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
 
             Vector2 stumpPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height);
-
             _stump = new Stump(stumpTexture, stumpPosition);
-            _obstacles = new List<Obstacle> { _stump };
 
+            _snowman = new Snowman(snowmanTexture, new Vector2(GraphicsDevice.Viewport.Width / 3f, GraphicsDevice.Viewport.Height), snowmanMovementBehavior);
+
+            _obstacles = new List<Obstacle> { _stump, _snowman };
 
             _collision = new Collision();
 
             _skiers = new List<Skier> { _skier };
 
             _session = new Session();
-
-
             // TODO: use this.Content to load your game content here
         }
+
+
 
         protected override void Update(GameTime gameTime)
         {
@@ -85,6 +90,7 @@ namespace Ski_Game
             _skier.Update(gameTime);
             _stump.Update(gameTime, BACKGROUND_SPEED);
             _collision.HandleCollision(_skiers, _obstacles, _session);
+            _snowman.Update(gameTime, BACKGROUND_SPEED);
 
             if (_session.IsGameOver)
             {
@@ -116,6 +122,7 @@ namespace Ski_Game
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y), Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
             _stump.Draw(_spriteBatch);
+            _snowman.Draw(_spriteBatch);
             _skier.Draw(_spriteBatch);
             _spriteBatch.End();
             base.Draw(gameTime);

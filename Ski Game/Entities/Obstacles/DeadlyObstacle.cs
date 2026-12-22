@@ -6,8 +6,7 @@ namespace Ski_Game.Entities.Obstacles
 {
     public abstract class DeadlyObstacle : Obstacle
     {
-        protected DeadlyObstacle(Texture2D texture, Vector2 startPosition)
-            : base(texture, startPosition)
+        protected DeadlyObstacle(Texture2D texture, Vector2 startPosition) : base(texture, startPosition)
         {
         }
 
