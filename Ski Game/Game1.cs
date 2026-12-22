@@ -6,16 +6,15 @@ using Ski_Game.Extensions;
 using Ski_Game.Input;
 using Ski_Game.Entities;
 using Ski_Game.Entities.Obstacles;
-
+using Ski_Game.Core;
+using System.Collections.Generic;
 
 namespace Ski_Game
-{
+{ 
     public class Game1 : Game
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-
-        private Texture2D _stumpTexture;
 
         private Stump _stump;
 
@@ -25,12 +24,19 @@ namespace Ski_Game
 
         private Skier _skier;
 
+        private Collision _collision;
+
+        private Session _session;
+
+        private List<Skier> _skiers;
+        private List<Obstacle> _obstacles;
 
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+
         }
 
         protected override void Initialize()
@@ -52,8 +58,18 @@ namespace Ski_Game
             Vector2 startPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 3f);
             _skier = new Skier(skierTexture, startPosition, input, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
 
-            Vector2 stumpPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 2f);
-            _stump = new Stump(stumpTexture, startPosition);
+            Vector2 stumpPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height);
+
+            _stump = new Stump(stumpTexture, stumpPosition);
+            _obstacles = new List<Obstacle> { _stump };
+
+
+            _collision = new Collision();
+
+            _skiers = new List<Skier> { _skier };
+
+            _session = new Session();
+
 
             // TODO: use this.Content to load your game content here
         }
@@ -68,6 +84,13 @@ namespace Ski_Game
 
             _skier.Update(gameTime);
             _stump.Update(gameTime, BACKGROUND_SPEED);
+            _collision.HandleCollision(_skiers, _obstacles, _session);
+
+            if (_session.IsGameOver)
+            {
+                Exit();
+            }
+
             base.Update(gameTime);
         }
 
