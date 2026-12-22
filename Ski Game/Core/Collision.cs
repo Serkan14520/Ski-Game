@@ -1,12 +1,26 @@
-﻿using System;
+﻿using Ski_Game.Entities;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+using Ski_Game.Entities.Obstacles;
 namespace Ski_Game.Core
 {
-    internal class Collision
+    public class Collision
     {
+
+        public void HandleCollision( List<Skier> skiers, List<Obstacle> obstacles, Session session)
+        {
+           
+            foreach (var skier in skiers)
+            {
+                foreach (var obstacle in obstacles)
+                {
+                    if (skier.Bounds.Intersects(obstacle.Bounds))
+                    {
+                        obstacle.OnHit(skier, session);
+                    }
+                }
+            }
+
+        }
+
     }
 }
