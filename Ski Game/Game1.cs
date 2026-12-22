@@ -5,12 +5,19 @@ using System;
 using Ski_Game.Extensions;
 using Ski_Game.Input;
 using Ski_Game.Entities;
+using Ski_Game.Entities.Obstacles;
+
+
 namespace Ski_Game
 {
     public class Game1 : Game
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+
+        private Texture2D _stumpTexture;
+
+        private Stump _stump;
 
         private Texture2D _backgroundTexture;
         private Vector2 _backgroundPosition;
@@ -39,10 +46,14 @@ namespace Ski_Game
             _backgroundTexture = Content.Load<Texture2D>("background");
 
             Texture2D skierTexture = Content.Load<Texture2D>("skiier");
+            Texture2D stumpTexture = Content.Load<Texture2D>("tree-bottom");
             IInputSource input = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
+
             Vector2 startPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 3f);
             _skier = new Skier(skierTexture, startPosition, input, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
 
+            Vector2 stumpPosition = new Vector2(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 2f);
+            _stump = new Stump(stumpTexture, startPosition);
 
             // TODO: use this.Content to load your game content here
         }
@@ -56,6 +67,7 @@ namespace Ski_Game
             UpdateBackgroundPosition(gameTime);
 
             _skier.Update(gameTime);
+            _stump.Update(gameTime, BACKGROUND_SPEED);
             base.Update(gameTime);
         }
 
@@ -80,6 +92,7 @@ namespace Ski_Game
             _spriteBatch.Begin();
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y), Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
+            _stump.Draw(_spriteBatch);
             _skier.Draw(_spriteBatch);
             _spriteBatch.End();
             base.Draw(gameTime);

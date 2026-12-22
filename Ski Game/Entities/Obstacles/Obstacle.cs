@@ -1,12 +1,47 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Ski_Game.Extensions;
 
 namespace Ski_Game.Entities.Obstacles
 {
-    internal class Obstacle
+    public abstract class Obstacle
     {
+        private const float OBSTACLE_SCALE = 1.0f;
+
+        protected readonly Texture2D _texture;
+        protected Vector2 _position;
+
+        protected Obstacle(Texture2D texture, Vector2 startPosition)
+        {
+            _texture = texture;
+            _position = startPosition;
+        }
+
+        public Vector2 Position => _position;
+        public float Width => _texture.Width * OBSTACLE_SCALE;
+        public float Height => _texture.Height * OBSTACLE_SCALE;
+
+        public Rectangle Bounds
+        {
+            get
+            {
+                int left = (int)Math.Floor(Position.X);
+                int top = (int)Math.Floor(Position.Y);
+                int right = (int)Math.Ceiling(Position.X + Width);
+                int bottom = (int)Math.Ceiling(Position.Y + Height);
+                return new Rectangle(left, top, right - left, bottom - top);
+            }
+        }
+
+        public virtual void Update(GameTime gameTime, float worldSpeed)
+        {
+            _position.Y -= worldSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
+        }
+
+        public void Draw(SpriteBatch spriteBatch)
+        {
+            spriteBatch.Draw(_texture, _position, OBSTACLE_SCALE);
+        }
     }
 }
