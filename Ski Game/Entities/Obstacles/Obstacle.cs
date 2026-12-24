@@ -12,6 +12,8 @@ namespace Ski_Game.Entities.Obstacles
         protected readonly Texture2D _texture;
         protected Vector2 _position;
 
+        public bool Hashit { get; protected set; }
+
         protected Obstacle(Texture2D texture, Vector2 startPosition)
         {
             _texture = texture;

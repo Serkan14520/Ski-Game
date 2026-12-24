@@ -14,8 +14,13 @@ namespace Ski_Game.Core
         private const int SNOWMAN_MIN_MS = 3000;
         private const int SNOWMAN_MAX_MS = 10000;
 
+        private const int ROCK_MIN_MS = 500;
+        private const int ROCK_MAX_MS =2000;
+
         private readonly Texture2D _stumpTexture;
         private readonly Texture2D _snowmanTexture;
+
+        private readonly Texture2D _rockTexture;
         private readonly int _screenWidth;
         private readonly int _screenHeight;
         private readonly Random _random = new Random();
@@ -23,15 +28,19 @@ namespace Ski_Game.Core
         private readonly Timer _stumpTimer;
         private readonly Timer _snowmanTimer;
 
-        public SpawnObjects(Texture2D stumpTexture, Texture2D snowmanTexture, int screenWidth, int screenHeight)
+        private readonly Timer _rockTimer;
+
+        public SpawnObjects(Texture2D stumpTexture, Texture2D snowmanTexture, Texture2D rockTexture, int screenWidth, int screenHeight)
         {
             _stumpTexture = stumpTexture;
             _snowmanTexture = snowmanTexture;
+            _rockTexture = rockTexture;
             _screenWidth = screenWidth;
             _screenHeight = screenHeight;
 
             _stumpTimer = new Timer(RandomInterval(STUMP_MIN_MS, STUMP_MAX_MS));
             _snowmanTimer = new Timer(RandomInterval(SNOWMAN_MIN_MS, SNOWMAN_MAX_MS));
+            _rockTimer = new Timer(RandomInterval(ROCK_MIN_MS, ROCK_MAX_MS));
         }
 
         public List<Obstacle> Update(GameTime gameTime)
@@ -51,6 +60,15 @@ namespace Ski_Game.Core
                 newObstacles.Add(CreateSnowman());
                 _snowmanTimer.Reset(RandomInterval(SNOWMAN_MIN_MS, SNOWMAN_MAX_MS));
             }
+
+            _rockTimer.Update(gameTime);
+
+            if (_rockTimer.HasElapsed)
+            {
+                newObstacles.Add(new Rock(_rockTexture, RandomStartPosition(_rockTexture)));
+                _rockTimer.Reset(RandomInterval(ROCK_MIN_MS, ROCK_MAX_MS));
+            }
+
 
             return newObstacles;
         }

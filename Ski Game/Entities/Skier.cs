@@ -73,5 +73,14 @@ namespace Ski_Game.Entities
         {
             spriteBatch.Draw(_texture, _position, SKIER_SCALE);
         }
+
+
+        public void PushBack(float distance)
+        {
+            _position.Y -= distance;
+            KeepWithinScreenBounds();
+        }
+
+
     }
 };

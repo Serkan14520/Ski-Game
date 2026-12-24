@@ -48,6 +48,7 @@ namespace Ski_Game
             Texture2D skierTexture = Content.Load<Texture2D>("skiier");
             Texture2D stumpTexture = Content.Load<Texture2D>("tree-bottom");
             Texture2D snowmanTexture = Content.Load<Texture2D>("snowman");
+            Texture2D rockTexture = Content.Load<Texture2D>("rock");
             IInputSource input = new Controls(Keys.Left, Keys.Right, Keys.Up, Keys.Down);
 
             int screenWidth = GraphicsDevice.Viewport.Width;
@@ -56,7 +57,7 @@ namespace Ski_Game
             Vector2 startPosition = new Vector2(screenWidth / 2f, screenHeight / 3f);
             _skier = new Skier(skierTexture, startPosition, input, screenWidth, screenHeight);
 
-            _spawner = new SpawnObjects(stumpTexture, snowmanTexture, screenWidth, screenHeight);
+            _spawner = new SpawnObjects(stumpTexture, snowmanTexture, rockTexture, screenWidth, screenHeight);
             _obstacles = new List<Obstacle>();
 
             _collision = new Collision();
@@ -81,6 +82,8 @@ namespace Ski_Game
             }
 
             _collision.HandleCollision(_skiers, _obstacles, _session);
+            _obstacles.RemoveAll(obstacle => obstacle.Hashit);
+
 
             _obstacles.RemoveAll(o => o.Position.Y + o.Height < 0);
 
