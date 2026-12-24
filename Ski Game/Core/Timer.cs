@@ -1,12 +1,30 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.Xna.Framework;
 
 namespace Ski_Game.Core
 {
-    internal class Timer
+    public class Timer
     {
+        private TimeSpan _interval;
+        private TimeSpan _elapsed;
+
+        public Timer(TimeSpan interval)
+        {
+            _interval = interval;
+            _elapsed = TimeSpan.Zero;
+        }
+
+        public bool HasElapsed => _elapsed >= _interval;
+
+        public void Update(GameTime gameTime)
+        {
+            _elapsed += gameTime.ElapsedGameTime;
+        }
+
+        public void Reset(TimeSpan newInterval)
+        {
+            _interval = newInterval;
+            _elapsed = TimeSpan.Zero;
+        }
     }
 }

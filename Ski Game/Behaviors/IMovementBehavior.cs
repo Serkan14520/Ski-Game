@@ -7,10 +7,5 @@ namespace Ski_Game.Behaviors
 
         Vector2 Move( Vector2 position, GameTime GameTime);
 
-       
-        
-
-
-
     }
 }
