@@ -26,13 +26,13 @@
 /processorParam:Version=3.8.6.1
 /build:background.png
 
-#begin game-font (1).spritefont
+#begin File.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
 /processorParam:Version=3.8.6.1
-/build:game-font (1).spritefont
+/build:File.spritefont
 
 #begin rock.png
 /importer:TextureImporter

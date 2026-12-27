@@ -1,8 +1,9 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Ski_Game.Extensions;
 using Ski_Game.Core;
+using Ski_Game.Extensions;
+using System;
+using System.Collections.Generic;
 namespace Ski_Game.Entities.Obstacles
 {
     public abstract class Obstacle
@@ -12,7 +13,7 @@ namespace Ski_Game.Entities.Obstacles
         protected readonly Texture2D _texture;
         protected Vector2 _position;
 
-        public bool Hashit { get; protected set; }
+        public bool HasHit { get; protected set; }
 
         protected Obstacle(Texture2D texture, Vector2 startPosition)
         {
@@ -23,6 +24,13 @@ namespace Ski_Game.Entities.Obstacles
         public Vector2 Position => _position;
         public float Width => _texture.Width * OBSTACLE_SCALE;
         public float Height => _texture.Height * OBSTACLE_SCALE;
+
+
+        public abstract int Points { get; }
+
+        public bool IsAvoided => !HasHit && Position.Y + Height < 0;
+
+
 
         public Rectangle Bounds
         {

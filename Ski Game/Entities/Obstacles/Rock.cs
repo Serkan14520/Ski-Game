@@ -12,16 +12,20 @@ namespace Ski_Game.Entities.Obstacles
 {
     public class Rock : Obstacle
     {
+
+        public override int Points => 10;
+
         public Rock(Texture2D texture, Vector2 startPosition) : base(texture, startPosition)
         {
+
         }
         public override void OnHit(Skier skier, Session session)
         {
-            if (Hashit)
+            if (HasHit)
                 return;
 
             skier.PushBack(Height);
-            Hashit = true;
+            HasHit = true;
         }
     }
 };

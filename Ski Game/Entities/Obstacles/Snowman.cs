@@ -11,6 +11,8 @@ namespace Ski_Game.Entities.Obstacles
     public class Snowman : DeadlyObstacle
     {
 
+        public override int Points => 50;
+
         private IMovementBehavior movementBehavior;
 
 
