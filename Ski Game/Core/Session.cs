@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Ski_Game.Entities;
 using Ski_Game.Entities.Obstacles;
+
 
 namespace Ski_Game.Core
 {
@@ -60,5 +62,19 @@ namespace Ski_Game.Core
 
             _obstacles.RemoveAll(o => o.Position.Y + o.Height < 0);
         }
+
+        public void Draw(SpriteBatch spriteBatch)
+        {
+            foreach (Obstacle obstacle in _obstacles)
+            {
+                obstacle.Draw(spriteBatch);
+            }
+            foreach (Skier skier in _skiers)
+            {
+                skier.Draw(spriteBatch);
+            }
+        }
+
+
     }
 }
