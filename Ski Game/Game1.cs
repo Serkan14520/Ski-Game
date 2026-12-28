@@ -17,10 +17,7 @@ namespace Ski_Game
 
         private Texture2D _backgroundTexture;
         private Vector2 _backgroundPosition;
-        private const float BACKGROUND_SPEED = 150;
 
-        private Skier _skier;
-        private List<Obstacle> _obstacles;
         private Session _session;
 
         public Game1()
@@ -52,15 +49,15 @@ namespace Ski_Game
             int screenHeight = GraphicsDevice.Viewport.Height;
 
             Vector2 startPosition = new Vector2(screenWidth / 2f, screenHeight / 3f);
-            _skier = new Skier(skierTexture, startPosition, input, screenWidth, screenHeight);
+            Skier skier = new Skier(skierTexture, startPosition, input, screenWidth, screenHeight);
 
-            _obstacles = new List<Obstacle>();
-            List<Skier> skiers = new List<Skier> { _skier };
+            List<Obstacle> obstacles = new List<Obstacle>();
+            List<Skier> skiers = new List<Skier> { skier };
             Score score = new Score();
             Collision collision = new Collision();
             SpawnObjects spawner = new SpawnObjects(stumpTexture, snowmanTexture, rockTexture, screenWidth, screenHeight);
 
-            _session = new Session(_obstacles, skiers, score, collision, spawner);
+            _session = new Session(obstacles, skiers, score, collision, spawner);
         }
 
         protected override void Update(GameTime gameTime)
@@ -68,9 +65,8 @@ namespace Ski_Game
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            _session.Update(gameTime);
             UpdateBackgroundPosition(gameTime);
-
-            _session.Update(gameTime, BACKGROUND_SPEED);
 
             if (_session.IsGameOver)
             {
@@ -82,7 +78,7 @@ namespace Ski_Game
 
         private void UpdateBackgroundPosition(GameTime gameTime)
         {
-            _backgroundPosition.Y -= BACKGROUND_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
+            _backgroundPosition.Y -= _session.WorldSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             if (_backgroundPosition.Y <= -_backgroundTexture.Height)
             {
@@ -98,12 +94,8 @@ namespace Ski_Game
             _spriteBatch.Draw(_backgroundTexture, _backgroundPosition, Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
 
-            foreach (Obstacle obstacle in _obstacles)
-            {
-                obstacle.Draw(_spriteBatch);
-            }
+            _session.Draw(_spriteBatch);
 
-            _skier.Draw(_spriteBatch);
             _spriteBatch.DrawString(_font, $"Score: {_session.ScoreValue}", new Vector2(10, 10), Color.Black);
             _spriteBatch.End();
             base.Draw(gameTime);
