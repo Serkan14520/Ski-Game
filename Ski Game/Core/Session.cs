@@ -11,7 +11,7 @@ namespace Ski_Game.Core
     {
         private const float START_SPEED = 150f;
         private const float SPEED_STEP = 10f;
-        private const int SPEED_INTERVAL_SECONDS = 3;
+        private const int SPEED_INTERVAL_SECONDS = 15;
 
         private bool _isGameOver;
         private float _worldSpeed;

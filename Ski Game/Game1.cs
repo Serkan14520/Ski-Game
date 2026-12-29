@@ -6,6 +6,8 @@ using Ski_Game.Entities;
 using Ski_Game.Entities.Obstacles;
 using Ski_Game.Core;
 using System.Collections.Generic;
+using Ski_Game.States;
+
 
 namespace Ski_Game
 {
@@ -14,7 +16,7 @@ namespace Ski_Game
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private SpriteFont _font;
-
+        private GameStateManager _gameStateManager;
         private Texture2D _backgroundTexture;
         private Vector2 _backgroundPosition;
 
@@ -39,6 +41,8 @@ namespace Ski_Game
             _backgroundTexture = Content.Load<Texture2D>("background");
             _font = Content.Load<SpriteFont>("File");
 
+
+
             Texture2D skierTexture = Content.Load<Texture2D>("skiier");
             Texture2D stumpTexture = Content.Load<Texture2D>("tree-bottom");
             Texture2D snowmanTexture = Content.Load<Texture2D>("snowman");
@@ -50,6 +54,8 @@ namespace Ski_Game
 
             Vector2 startPosition = new Vector2(screenWidth / 2f, screenHeight / 3f);
             Skier skier = new Skier(skierTexture, startPosition, input, screenWidth, screenHeight);
+            _gameStateManager = new GameStateManager();
+            _gameStateManager.ChangeState(new MenuState(_gameStateManager, _font));
 
             List<Obstacle> obstacles = new List<Obstacle>();
             List<Skier> skiers = new List<Skier> { skier };
@@ -66,6 +72,7 @@ namespace Ski_Game
                 Exit();
 
             _session.Update(gameTime);
+            _gameStateManager.Update(gameTime);
             UpdateBackgroundPosition(gameTime);
 
             if (_session.IsGameOver)
@@ -89,8 +96,8 @@ namespace Ski_Game
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
             _spriteBatch.Begin();
+            _gameStateManager.Draw(_spriteBatch);
             _spriteBatch.Draw(_backgroundTexture, _backgroundPosition, Color.White);
             _spriteBatch.Draw(_backgroundTexture, new Vector2(_backgroundPosition.X, _backgroundPosition.Y + _backgroundTexture.Height), Color.White);
 
